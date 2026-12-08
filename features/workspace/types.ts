@@ -1,0 +1,24 @@
+export const DESKS = ['oak', 'cloud', 'walnut'] as const;
+export const CHAIRS = ['mesh', 'lounge', 'executive'] as const;
+export const ACCESSORY_IDS = ['monitor', 'keyboard', 'mouse', 'laptop', 'headset', 'speakers', 'deskmat', 'hub', 'lamp', 'plant', 'floorlamp', 'floorplant', 'rug', 'clock', 'fan', 'drawer', 'shelf', 'cabinet', 'whiteboard', 'sofa', 'coffee-table', 'beanbag', 'espresso', 'kettle', 'mug'] as const;
+export type DeskId = typeof DESKS[number];
+export type ChairId = typeof CHAIRS[number];
+export type AccessoryId = typeof ACCESSORY_IDS[number];
+export type ProductId = DeskId | ChairId | AccessoryId;
+export type Category = 'desk' | 'chair' | 'tech' | 'decor' | 'storage' | 'lounge' | 'coffee';
+export type Zone = 'overview' | 'work' | 'storage' | 'lounge' | 'coffee';
+export type RentalDuration = 1 | 3 | 6;
+export type Product = {
+  id: ProductId;
+  category: Category;
+  zone: Exclude<Zone, 'overview'>;
+  name: string;
+  subtitle: string;
+  price: number;
+  image: string;
+};
+export type Setup = { desk: DeskId; chair: ChairId; extras: Record<AccessoryId, number>; months: RentalDuration };
+export type RentalLine = { product: Product; quantity: number; total: number };
+export type CameraMode = 'orbit' | 'walk' | 'design';
+export type ViewRequest = { zone: Zone; revision: number; product?: ProductId };
+export type WalkAction = 'forward' | 'back' | 'left' | 'right' | 'turn-left' | 'turn-right';
