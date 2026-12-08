@@ -77,7 +77,17 @@ Import the GitHub repository into Vercel using the Next.js framework preset and 
 
 ## What I would improve with more time
 
-I would connect a verified product catalog and inventory service, introduce server-side booking and availability checks, and replace local-only booking history with an authenticated rental workflow. I would also add browser-level interaction tests, benchmark rendering on lower-end mobile devices, and improve placement constraints using more precise geometry.
+I would evolve MONIS Studio from a visual configurator into an intelligent workspace planning and rental platform, focusing on features that reduce the effort between imagining a room and renting it:
+
+- **AI-powered workspace copilot:** Let users describe their ideal workspace in natural language, including their profession, budget, room dimensions, and aesthetic preferences. An LLM with structured tool calling could translate those requests into catalog selections and layout changes, with deterministic validation for pricing, availability, and placement before applying any suggestion.
+- **Room scanning and spatial understanding:** Use smartphone photos or LiDAR-enabled devices to reconstruct an approximate room layout, identify walls and obstacles, and generate a configurable digital twin. Users could verify measurements manually before relying on the results.
+- **Intelligent layout optimization:** Combine constraint solving with ergonomic rules to suggest furniture arrangements that respect real dimensions, walking clearance, accessibility, desk ergonomics, and budget. Offer alternative layouts and explain their trade-offs.
+- **Photorealistic previews and augmented reality:** Introduce higher-fidelity PBR assets, improved lighting, and optional AR placement through compatible devices so customers can visualize rental furniture in their actual space before committing.
+- **Collaborative workspace planning:** Allow teams to share editable configurations, collaborate in real time, compare revisions, and approve workspace proposals before checkout.
+- **Production rental orchestration:** Connect a verified product catalog and inventory service to availability checks, delivery scheduling, authenticated bookings, payment processing, and rental extensions or returns. Keep pricing and booking authority on the server.
+- **Quality and performance at scale:** Add automated browser and WebGL regression tests, more precise collision geometry, device-specific performance benchmarks, and adaptive asset streaming to preserve a smooth experience on lower-end mobile devices.
+
+I would prioritize the AI copilot and constraint-based layout engine first, because they directly improve the core customer journey rather than adding complexity for its own sake. These are proposed future capabilities, not features implemented in the current submission.
 
 ## Demo scope
 
